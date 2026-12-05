@@ -2,7 +2,7 @@ import hashlib
 import io
 import uuid
 import warnings
-from pathlib import Path, PureWindowsPath
+from pathlib import PureWindowsPath
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
