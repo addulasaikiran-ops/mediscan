@@ -89,6 +89,7 @@ python scripts/evaluate_predictions.py \
   --csv /secure/evaluation/predictions.csv \
   --model all \
   --test-dataset <independent-dataset-name> \
+  --independent-test-set \
   --output /secure/evaluation/all-report.json
 ```
 
