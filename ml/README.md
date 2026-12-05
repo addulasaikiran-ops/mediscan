@@ -32,4 +32,10 @@ The `/ready` endpoint remains false until a checkpoint, label map, and internal 
 
 The service currently uses grayscale square padding and scales pixel values to [0, 1]. This preprocessing must match the training pipeline before any meaningful research evaluation. Do not configure a model trained with a different preprocessing pipeline.
 
-Training orchestration, dataset adapters, and evaluation pipelines remain future work pending dataset provenance and label-policy review. No pretrained/random initialization is exposed as a prediction service.
+## TorchXRayVision research candidates
+
+Mediscan now tracks `densenet121-res224-all` as the primary research candidate and `densenet121-res224-nih` as the 14-label baseline. This is a research selection only; neither checkpoint is approved for deployment. See [MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) for provenance, licensing, exact labels, preprocessing, checkpoint integrity verification, and the comparative evaluation protocol.
+
+Install research-only dependencies with `pip install -r requirements-research.txt`. The checkpoint verifier requires an independently trusted SHA-256; it does not invent a digest or claim that matching bytes prove provenance. The evaluation script requires a patient-disjoint CSV and an explicit `--independent-test-set` attestation. It selects thresholds on validation data only and reports held-out metrics. It does not compute confidence intervals, calibration, subgroup analyses, or prove that the test cohort is independent.
+
+**Important compatibility block:** the current FastAPI endpoint still uses generic grayscale padding and [0, 1] scaling. That is not the TorchXRayVision preprocessing pipeline. Do not configure either TorchXRayVision candidate in the current endpoint. Integrate `xrv.utils.normalize`, `XRayCenterCrop`, and `XRayResizer(224)` with input-depth tests before enabling inference. No model checkpoint is bundled in this repository.
