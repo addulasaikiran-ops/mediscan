@@ -1,66 +1,96 @@
 # MedVision AI
 
-Research-oriented chest X-ray analysis platform exploring multi-label deep learning, model evaluation, and explainability.
+A research-oriented workspace for chest X-ray machine-learning experiments, model evaluation, and explainability.
 
-> **Research use only.** MedVision AI is an educational/research prototype, not a clinically validated diagnostic product. Outputs must not be used as medical diagnoses or as a substitute for professional medical judgment.
+> **Research use only.** This is an educational prototype, not a clinically validated diagnostic product. Outputs are not diagnoses and must never guide patient care.
 
-## Project status
+## Current implementation
 
-The repository is being initialized. The first milestone establishes architecture, development conventions, and safety boundaries before application implementation.
+- Next.js research dashboard and navigation with explicit empty states (no fabricated metrics).
+- FastAPI health endpoint.
+- In-memory JPEG/PNG/WEBP validation endpoint; it does not store files or run inference.
+- ML utilities for candidate ResNet50/DenseNet121 classifiers, deterministic grayscale resizing, trusted local checkpoint loading, and Grad-CAM.
+- Initial backend and ML tests.
+- Architecture, API, security, dataset-card, model-card, and research methodology documentation.
+- GitHub Actions workflow for backend tests, ML tests, and frontend build.
 
-## Planned capabilities
-
-- Secure research image upload and validation
-- Reproducible preprocessing and model inference
-- Multi-label prediction scores with uncertainty information
-- Grad-CAM explainability visualizations
-- Model registry and experiment tracking
-- Research history, analytics, and report export
-
-Features are planned, not yet implemented. Do not interpret this list as a claim of working functionality.
-
-## Proposed technology
-
-- **Frontend:** Next.js App Router, React, JavaScript, Tailwind CSS, shadcn/ui, Framer Motion, Recharts, Lucide
-- **Backend:** Python, FastAPI, Pydantic, SQLAlchemy, Alembic
-- **ML:** PyTorch, Torchvision, NumPy, Pandas, scikit-learn, OpenCV, Pillow, pydicom, Captum
-- **Data and infrastructure:** PostgreSQL, Supabase Auth and private Storage, MLflow, Docker, Railway, Vercel
-
-See [System Architecture](docs/SYSTEM_ARCHITECTURE.md) and [Development Guide](docs/DEVELOPMENT.md).
+**Not implemented yet:** authentication, database persistence, private object storage, durable job queue, trained weights, training orchestration, dataset adapters, evaluation reports, MLflow integration, or production deployment. The current API is a development scaffold and must not be exposed publicly or used with patient data.
 
 ## Repository layout
 
 ```text
-frontend/          Next.js application (planned)
-backend/           FastAPI application (planned)
-ml/                datasets, preprocessing, training and inference (planned)
-docs/              architecture, research and operational documentation
-infrastructure/    container and deployment configuration (planned)
+frontend/          Next.js App Router research UI
+backend/           FastAPI validation API and tests
+ml/                PyTorch model/preprocessing/explainability utilities
+docs/              architecture, research, security and API documentation
+infrastructure/    local API container composition
 ```
 
-## Development principles
+## Local development
 
-1. Inspect existing files before modifying them.
-2. Keep model inference separate from the Next.js application.
-3. Use patient-level dataset splits whenever patient identifiers are available.
-4. Never fabricate metrics, datasets, API responses, or screenshots.
-5. Version datasets, preprocessing, model artifacts, and experiments.
-6. Treat medical images and DICOM metadata as potentially sensitive.
-7. Never commit secrets, private medical images, model weights, or downloaded datasets.
-8. Do not deploy or run destructive operations without explicit approval.
+### Frontend
 
-## Local setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Application-specific setup instructions will be added when the frontend and backend scaffolds are introduced. Do not install dependencies or start services based on this placeholder README.
+Open http://localhost:3000.
 
-## Environment configuration
+### Backend
 
-Copy `.env.example` to a local environment file only when the corresponding service integration is implemented. Populate secrets locally; never commit them.
+```bash
+cd backend
+python -m venv .venv
+# Activate the virtual environment, then:
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-## Research and safety
+API docs are available at http://localhost:8000/docs while running locally.
 
-Read [Research Limitations](docs/RESEARCH_LIMITATIONS.md) before using datasets or interpreting outputs. Public research dataset performance does not establish clinical validity or generalization to clinical populations.
+### Backend tests
+
+```bash
+cd backend
+pytest -q
+```
+
+### ML utilities and tests
+
+PyTorch/Torchvision installation depends on your CPU/CUDA environment. Install a compatible PyTorch build first, then:
+
+```bash
+cd ml
+pip install -e .
+pip install -r requirements.txt
+pytest -q
+```
+
+No datasets or model checkpoints are provided.
+
+## Configuration
+
+See [.env.example](.env.example). Do not commit real credentials or populated environment files. The current validation API is intentionally in-memory and does not need storage credentials.
+
+## Research governance
+
+Before using any dataset, review its license, label provenance, patient identifiers, duplicates, and privacy terms. Use patient-level splits whenever identifiers are available. Do not commit images, datasets, DICOM files, checkpoints, or model artifacts.
+
+Read:
+- [System architecture](docs/SYSTEM_ARCHITECTURE.md)
+- [API foundation](docs/API.md)
+- [ML pipeline](docs/ML_PIPELINE.md)
+- [Dataset card template](docs/DATASET_CARD.md)
+- [Model card template](docs/MODEL_CARD.md)
+- [Security baseline](docs/SECURITY.md)
+- [Research limitations](docs/RESEARCH_LIMITATIONS.md)
+
+## Safety
+
+Model scores are not confirmed diagnoses. Grad-CAM is not proof of clinical reasoning or disease localization. Research-dataset performance does not establish clinical validity or generalization to clinical populations.
 
 ## License
 
-No license has been selected yet. Until a license is added, do not assume this repository grants permission to reuse its contents.
+No license has been selected. Until a license is added, do not assume this repository grants permission to reuse its contents.
