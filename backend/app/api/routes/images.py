@@ -5,7 +5,7 @@ import warnings
 from pathlib import Path, PureWindowsPath
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, UnidentifiedImageError
 
 from app.core.config import settings
 
