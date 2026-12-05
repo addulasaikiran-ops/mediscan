@@ -7,9 +7,9 @@ from medvision_ml.model_registry import candidate
 
 REQUIRED_COLUMNS = {"patient_id", "image_id", "split", "label", "target", "score"}
 
-def evaluate_frame(frame: pd.DataFrame, model: str, test_dataset: str) -> dict:
-    if not test_dataset.strip():
-        raise ValueError("A named independent held-out test dataset is required.")
+def evaluate_frame(frame: pd.DataFrame, model: str, test_dataset: str, independent_test_set: bool = False) -> dict:
+    if not test_dataset.strip() or not independent_test_set:
+        raise ValueError("Name the held-out test dataset and explicitly attest that it is independent of all training sources.")
     missing = REQUIRED_COLUMNS - set(frame.columns)
     if missing:
         raise ValueError(f"Missing CSV columns: {', '.join(sorted(missing))}")
@@ -58,6 +58,7 @@ def evaluate_frame(frame: pd.DataFrame, model: str, test_dataset: str) -> dict:
             "specificity": float((~predicted & negatives).sum() / negatives.sum()),
         }
     return {"candidate": model, "weights_name": spec["weights_name"], "test_dataset": test_dataset,
-            "patient_disjointness_check": "passed", "threshold_selection": "validation_only_youden_j",
+            "patient_disjointness_check": "passed", "independent_test_set_attested_by_operator": True,
+            "threshold_selection": "validation_only_youden_j",
             "test_metrics": results, "clinical_validation": False, "production_approval": False,
             "notice": "Research evaluation only; metrics do not establish clinical utility."}
