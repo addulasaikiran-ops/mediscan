@@ -12,7 +12,7 @@ def sample_frame():
     return pd.DataFrame(rows)
 
 def test_evaluation_selects_threshold_on_validation_only():
-    result = evaluate_frame(sample_frame(), "nih", "external-cohort")
+    result = evaluate_frame(sample_frame(), "nih", "external-cohort", True)
     metric = result["test_metrics"]["Atelectasis"]
     assert metric["status"] == "evaluated"
     assert metric["auroc"] == 1.0
@@ -23,7 +23,7 @@ def test_patient_leakage_is_rejected():
     frame = sample_frame()
     frame.loc[frame.index[-1], "patient_id"] = frame.iloc[0]["patient_id"]
     with pytest.raises(ValueError, match="Patient leakage"):
-        evaluate_frame(frame, "nih", "external-cohort")
+        evaluate_frame(frame, "nih", "external-cohort", True)
 
 def test_invalid_label_is_rejected():
     frame = sample_frame()
