@@ -46,8 +46,6 @@ def inspect_image(content: bytes, filename: str | None) -> dict:
     if width < 32 or height < 32 or width > 10000 or height > 10000:
         raise HTTPException(status_code=422, detail="Image dimensions are outside the accepted range.")
 
-    safe_name = (filename or "upload").replace("\\\\", "/").split("/")[-1]
-    safe_name = PureWindowsPath(safe_name).name or Path("upload").name
     return {
         "filename": safe_name[:255],
         "format": image_format,
