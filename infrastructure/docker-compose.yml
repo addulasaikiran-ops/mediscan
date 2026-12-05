@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: development
+      API_V1_PREFIX: /api/v1
+      DATA_DIR: /app/local-data
+      CORS_ORIGINS: '["http://localhost:3000"]'
+    volumes:
+      - api-data:/app/local-data
+    restart: unless-stopped
+volumes:
+  api-data:
